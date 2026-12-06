@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/00-introduction.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/01-a-first-neural-network.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/02-skin-disease-detection-with-neural-networks.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/03-testing-the-model.html</loc>
+  </url>
+  <url>
     <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/404.html</loc>
   </url>
   <url>
@@ -20,6 +32,18 @@
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/index.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/instructor/00-introduction.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/instructor/01-a-first-neural-network.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/instructor/02-skin-disease-detection-with-neural-networks.html</loc>
+  </url>
+  <url>
+    <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/instructor/03-testing-the-model.html</loc>
   </url>
   <url>
     <loc>https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/instructor/404.html</loc>
