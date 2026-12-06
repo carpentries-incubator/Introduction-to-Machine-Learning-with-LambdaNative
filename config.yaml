@@ -18,10 +18,10 @@ carpentry: 'incubator'
 # carpentry_description: "Custom Carpentry"
 
 # Overall title for pages.
-title: 'Lesson Title' # FIXME
+title: 'Introduction to Machine Learning with LambdaNative' # FIXME
 
 # Date the lesson was created (YYYY-MM-DD, this is empty by default)
-created: ~ # FIXME: ( ~ means empty, replace with date formatted as above)
+created: 2026-12-06 # FIXME: ( ~ means empty, replace with date formatted as above)
 
 # Comma-separated list of keywords for the lesson
 keywords: 'software, data, lesson, The Carpentries' # FIXME
@@ -35,13 +35,13 @@ life_cycle: 'pre-alpha' # FIXME
 license: 'CC-BY 4.0'
 
 # Link to the source repository for this lesson
-source: 'https://github.com/carpentries/workbench-template-rmd' # FIXME
+source: 'https://github.com/carpentries-incubator/Introduction-to-Machine-Learning-with-LambdaNative' # FIXME
 
 # Default branch of your lesson
 branch: 'main'
 
 # Who to contact if there are any issues
-contact: 'team@carpentries.org' # FIXME
+contact: 'https://github.com/carpentries-incubator/Introduction-to-Machine-Learning-with-LambdaNative/issues' # FIXME
 
 # Navigation ------------------------------------------------
 #
@@ -67,7 +67,10 @@ contact: 'team@carpentries.org' # FIXME
 
 # Order of episodes in your lesson
 episodes: 
-- introduction.Rmd
+- 00-introduction.Rmd
+- 01-a-first-neural-network.Rmd
+- 02-skin-disease-detection-with-neural-networks.Rmd
+- 03-testing-the-model.Rmd
 
 # Information for Learners
 learners: 
