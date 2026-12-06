@@ -67,7 +67,10 @@ contact: 'https://github.com/carpentries-incubator/Introduction-to-Machine-Learn
 
 # Order of episodes in your lesson
 episodes: 
-- introduction.Rmd
+- 00-introduction.Rmd
+- 01-a-first-neural-network.Rmd
+- 02-skin-disease-detection-with-neural-networks.Rmd
+- 03-testing-the-model.Rmd
 
 # Information for Learners
 learners: 
