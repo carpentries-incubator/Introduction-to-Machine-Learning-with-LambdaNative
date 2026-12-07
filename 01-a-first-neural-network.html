@@ -406,8 +406,11 @@ layer with one node followed by a hidden layer with 2 nodes followed by
 a single output layer. The <a href="https://github.com/codeplea/genann" class="external-link">GENANN library</a> uses
 Sigmoid layers by default</p>
 <p><span class="math inline">\(f(x) = \begin{cases} 1 &amp; \text{if $x
-&gt; 45$} \\ \frac{1}{1+\exp{-x}} &amp; \text{if $-45 \geq x \geq$
-45}  \\ 0 &amp; \text{if $x &lt; -45$}\)</span></p>
+&gt; 45$} \\
+                      \frac{1}{1+\exp{-x}} &amp; \text{if $-45 \geq x
+\geq$ 45}  \\
+		      0 &amp; \text{if $x &lt; -45$}
+        \end{cases}\)</span></p>
 <p>A plot of this function can be created in a Jupyter notebook by
 typing the following</p>
 <div class="codewrapper sourceCode" id="cb1">
