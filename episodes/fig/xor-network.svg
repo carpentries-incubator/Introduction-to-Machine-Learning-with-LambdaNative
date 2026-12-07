@@ -1,1 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="748" style="cursor: move;"><g><path class="link" marker-end="" d="M584.6666666666666,344, 764.6666666666666,364" style="stroke-width: 0.5; stroke-opacity: 1; stroke: rgb(80, 80, 80); fill: none;"></path><path class="link" marker-end="" d="M584.6666666666666,384, 764.6666666666666,364" style="stroke-width: 0.5; stroke-opacity: 1; stroke: rgb(80, 80, 80); fill: none;"></path><path class="link" marker-end="" d="M764.6666666666666,364, 944.6666666666666,344" style="stroke-width: 0.5; stroke-opacity: 1; stroke: rgb(80, 80, 80); fill: none;"></path><path class="link" marker-end="" d="M764.6666666666666,364, 944.6666666666666,384" style="stroke-width: 0.5; stroke-opacity: 1; stroke: rgb(80, 80, 80); fill: none;"></path><path class="link" marker-end="" d="M944.6666666666666,344, 1124.6666666666667,364" style="stroke-width: 0.5; stroke-opacity: 1; stroke: rgb(80, 80, 80); fill: none;"></path><path class="link" marker-end="" d="M944.6666666666666,384, 1124.6666666666667,364" style="stroke-width: 0.5; stroke-opacity: 1; stroke: rgb(80, 80, 80); fill: none;"></path><circle r="10" class="node" id="0_0" cx="584.6666666666666" cy="344" style="fill: rgb(255, 255, 255); stroke: rgb(51, 51, 51);"></circle><circle r="10" class="node" id="0_1" cx="584.6666666666666" cy="384" style="fill: rgb(255, 255, 255); stroke: rgb(51, 51, 51);"></circle><circle r="10" class="node" id="1_0" cx="764.6666666666666" cy="364" style="fill: rgb(255, 255, 255); stroke: rgb(51, 51, 51);"></circle><circle r="10" class="node" id="2_0" cx="944.6666666666666" cy="344" style="fill: rgb(255, 255, 255); stroke: rgb(51, 51, 51);"></circle><circle r="10" class="node" id="2_1" cx="944.6666666666666" cy="384" style="fill: rgb(255, 255, 255); stroke: rgb(51, 51, 51);"></circle><circle r="10" class="node" id="3_0" cx="1124.6666666666667" cy="364" style="fill: rgb(255, 255, 255); stroke: rgb(51, 51, 51);"></circle><text class="text" dy=".35em" x="549.6666666666666" y="424" style="font-size: 12px;">Input Layer ∈ ℝ²</text><text class="text" dy=".35em" x="729.6666666666666" y="424" style="font-size: 12px;">Hidden Layer ∈ ℝ¹</text><text class="text" dy=".35em" x="909.6666666666666" y="424" style="font-size: 12px;">Hidden Layer ∈ ℝ²</text><text class="text" dy=".35em" x="1089.6666666666667" y="424" style="font-size: 12px;">Output Layer ∈ ℝ¹</text></g><defs><marker id="arrow" viewBox="0 -5 10 10" markerWidth="7" markerHeight="7" orient="auto" refX="40"><path d="M0,-5L10,0L0,5" style="stroke: rgb(80, 80, 80); fill: rgb(80, 80, 80);"></path></marker></defs></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="649.51752"
+   height="97.196091"
+   version="1.1"
+   id="svg9"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <g
+     id="g9"
+     transform="translate(-550.84442,-333.5)">
+    <path
+       class="link"
+       marker-end=""
+       d="m 584.66667,344 180,20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path1" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 584.66667,384 180,-20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path2" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 764.66667,364 180,-20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path3" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 764.66667,364 180,20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path4" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 944.66667,344 180.00003,20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path5" />
+    <path
+       class="link"
+       marker-end=""
+       d="M 944.66667,384 1124.6667,364"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path6" />
+    <circle
+       r="10"
+       class="node"
+       id="0_0"
+       cx="584.66669"
+       cy="344"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="0_1"
+       cx="584.66669"
+       cy="384"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="1_0"
+       cx="764.66669"
+       cy="364"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="2_0"
+       cx="944.66669"
+       cy="344"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="2_1"
+       cx="944.66669"
+       cy="384"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="3_0"
+       cx="1124.6666"
+       cy="364"
+       style="fill:#ffffff;stroke:#333333" />
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="549.66669"
+       y="424"
+       style="font-size:12px"
+       id="text6">Input Layer ∈ ℝ²</text>
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="729.66669"
+       y="424"
+       style="font-size:12px"
+       id="text7">Hidden Layer ∈ ℝ¹</text>
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="909.66669"
+       y="424"
+       style="font-size:12px"
+       id="text8">Hidden Layer ∈ ℝ²</text>
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="1089.6666"
+       y="424"
+       style="font-size:12px"
+       id="text9">Output Layer ∈ ℝ¹</text>
+  </g>
+  <defs
+     id="defs9">
+    <marker
+       id="arrow"
+       viewBox="0 -5 10 10"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto"
+       refX="40">
+      <path
+         d="M 0,-5 10,0 0,5"
+         style="fill:#505050;stroke:#505050"
+         id="path9" />
+    </marker>
+  </defs>
+</svg>
