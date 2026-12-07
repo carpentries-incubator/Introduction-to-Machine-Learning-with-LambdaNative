@@ -55,7 +55,10 @@ layer with 2 nodes followed by a single output layer. The
 [GENANN library](https://github.com/codeplea/genann) uses
 Sigmoid layers by default
 
-$f(x) = \begin{cases} 1 & \text{if $x > 45$} \\ \frac{1}{1+\exp{-x}} & \text{if $-45 \geq x \geq$ 45}  \\ 0 & \text{if $x < -45$}$
+$f(x) = \begin{cases} 1 & \text{if $x > 45$} \\
+                      \frac{1}{1+\exp{-x}} & \text{if $-45 \geq x \geq$ 45}  \\
+		      0 & \text{if $x < -45$}
+        \end{cases}$
 
 A plot of this function can be created in a Jupyter notebook
 by typing the following
