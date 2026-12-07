@@ -62,23 +62,23 @@ print("Saved:", OUTPUT)
 ```
 
 ```output
-Saved artifact at '/tmp/tmpak7k0m4t'. The following endpoints are available:
+Saved artifact at '/tmp/tmp63uq7zpz'. The following endpoints are available:
 
 * Endpoint 'serve'
-  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 512, 512, 3), dtype=tf.float32, name='input_layer_3')
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 512, 512, 3), dtype=tf.float32, name='input_layer')
 Output Type:
   TensorSpec(shape=(None, 6), dtype=tf.float32, name=None)
 Captures:
-  132939877506256: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877507792: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877506832: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877508368: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877512592: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877507024: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255248: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255632: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255440: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078256016: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756201296: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756200912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756200336: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756201872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756202640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203792: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203600: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203984: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756191888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756204368: TensorSpec(shape=(), dtype=tf.resource, name=None)
 Saved: models/skin-disease-model.tflite
 ```
 
@@ -939,6 +939,27 @@ mdl_type_dict={"fp32":TM_MDL_FP32, "int8":TM_MDL_INT8, "int16":TM_MDL_INT16, "fp
 #    tflite2tmdl(tflite_name, tmdl_name, mdl_type, out_deq, in_dims, out_dims)
 ```
 
+```python
+tflite_name = "models/skin-disease-model.tflite"
+tmdl_name = "models/skin.tmdl"
+mdl_type = mdl_type_dict["fp32"]
+out_deq = 1
+in_dims = [int(i) for i in "512,512,3".split(",")]
+out_dims = [int(i) for i in "6".split(",")]
+tflite2tmdl(tflite_name, tmdl_name, mdl_type, 1, in_dims, out_dims, write_c_header=True)
+```
+
+
+```output
+tflite_name = "models/skin-disease-model.tflite"
+tmdl_name = "models/skin.tmdl"
+mdl_type = mdl_type_dict["fp32"]
+out_deq = 1
+in_dims = [int(i) for i in "512,512,3".split(",")]
+out_dims = [int(i) for i in "6".split(",")]
+tflite2tmdl(tflite_name, tmdl_name, mdl_type, 1, in_dims, out_dims, write_c_header=True)
+```
+
 ## Transfer the model and build an Android APK
 
 Make a copy of the template repository:
@@ -946,13 +967,30 @@ Make a copy of the template repository:
 https://github.com/AgoeZero/lambdanative-skin-disease-detector
 
 Update the file SkinDiseaseDetector/skin.h
-with your trained model.  Commit your changes and wait for the
+with your trained model.
+
+Change the classes to match the current data set in:
+
+- https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.scm#L53-L64
+- https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L52-L61
+
+Change the image width and image height to 512 and 512 in:
+
+- https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L48-L49
+
+Change the loop/array size upper bound to 6 in:
+
+- https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L63
+- https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L229
+- https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L259
+
+Commit your changes and wait for the
 apk file to be built.  Then test the application.
 
 
 ::::::::::::::::::::::::::::::::::::: keypoints 
 
-- Training data has important implecations for what can be classified
+- Training data has important implications for what can be classified
 - Mobile applications can help in diagnosis, but care is also needed in developing and using them appropriately
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
