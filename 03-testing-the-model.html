@@ -415,23 +415,23 @@ computers and in web browsers</p>
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="output" tabindex="0"><code>Saved artifact at '/tmp/tmpak7k0m4t'. The following endpoints are available:
+<pre class="output" tabindex="0"><code>Saved artifact at '/tmp/tmp63uq7zpz'. The following endpoints are available:
 
 * Endpoint 'serve'
-  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 512, 512, 3), dtype=tf.float32, name='input_layer_3')
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 512, 512, 3), dtype=tf.float32, name='input_layer')
 Output Type:
   TensorSpec(shape=(None, 6), dtype=tf.float32, name=None)
 Captures:
-  132939877506256: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877507792: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877506832: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877508368: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877512592: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877507024: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255248: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255632: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255440: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078256016: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756201296: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756200912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756200336: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756201872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756202640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203792: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203600: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203984: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756191888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756204368: TensorSpec(shape=(), dtype=tf.resource, name=None)
 Saved: models/skin-disease-model.tflite</code></pre>
 </div>
 </div>
@@ -1293,13 +1293,45 @@ Saved: models/skin-disease-model.tflite</code></pre>
 <span id="cb4-571"><a href="#cb4-571" tabindex="-1" aria-label="code-block-4-571"></a><span class="co">#    out_dims = [int(i) for i in out_dims]</span></span>
 <span id="cb4-572"><a href="#cb4-572" tabindex="-1" aria-label="code-block-4-572"></a><span class="co">#    tflite2tmdl(tflite_name, tmdl_name, mdl_type, out_deq, in_dims, out_dims)</span></span></code></pre>
 </div>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>tflite_name <span class="op">=</span> <span class="st">"models/skin-disease-model.tflite"</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>tmdl_name <span class="op">=</span> <span class="st">"models/skin.tmdl"</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a>mdl_type <span class="op">=</span> mdl_type_dict[<span class="st">"fp32"</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a>out_deq <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1" aria-label="code-block-5-5"></a>in_dims <span class="op">=</span> [<span class="bu">int</span>(i) <span class="cf">for</span> i <span class="kw">in</span> <span class="st">"512,512,3"</span>.split(<span class="st">","</span>)]</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1" aria-label="code-block-5-6"></a>out_dims <span class="op">=</span> [<span class="bu">int</span>(i) <span class="cf">for</span> i <span class="kw">in</span> <span class="st">"6"</span>.split(<span class="st">","</span>)]</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a>tflite2tmdl(tflite_name, tmdl_name, mdl_type, <span class="dv">1</span>, in_dims, out_dims, write_c_header<span class="op">=</span><span class="va">True</span>)</span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code>tflite_name = "models/skin-disease-model.tflite"
+tmdl_name = "models/skin.tmdl"
+mdl_type = mdl_type_dict["fp32"]
+out_deq = 1
+in_dims = [int(i) for i in "512,512,3".split(",")]
+out_dims = [int(i) for i in "6".split(",")]
+tflite2tmdl(tflite_name, tmdl_name, mdl_type, 1, in_dims, out_dims, write_c_header=True)</code></pre>
+</div>
 </div>
 </section><section><h2 class="section-heading" id="transfer-the-model-and-build-an-android-apk">Transfer the model and build an Android APK<a class="anchor" aria-label="anchor" href="#transfer-the-model-and-build-an-android-apk"></a></h2>
 <hr class="half-width"><p>Make a copy of the template repository:</p>
 <p><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector</a></p>
-<p>Update the file SkinDiseaseDetector/skin.h with your trained model.
-Commit your changes and wait for the apk file to be built. Then test the
-application.</p>
+<p>Update the file SkinDiseaseDetector/skin.h with your trained
+model.</p>
+<p>Change the classes to match the current data set in:</p>
+<ul><li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.scm#L53-L64" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.scm#L53-L64</a></li>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L52-L61" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L52-L61</a></li>
+</ul><p>Change the image width and image height to 512 and 512 in:</p>
+<ul><li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L48-L49" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L48-L49</a></li>
+</ul><p>Change the loop/array size upper bound to 6 in:</p>
+<ul><li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L63" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L63</a></li>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L229" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L229</a></li>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L259" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L259</a></li>
+</ul><p>Commit your changes and wait for the apk file to be built. Then test
+the application.</p>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -1307,7 +1339,7 @@ application.</p>
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>Training data has important implecations for what can be
+<ul><li>Training data has important implications for what can be
 classified</li>
 <li>Mobile applications can help in diagnosis, but care is also needed
 in developing and using them appropriately</li>

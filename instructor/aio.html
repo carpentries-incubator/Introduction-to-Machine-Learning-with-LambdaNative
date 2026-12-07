@@ -438,7 +438,7 @@ classify an image would be useful?</p>
   Possible answers
   </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <ul>
 <li><p>Such tools can be used to reduce workloads for medical
@@ -1315,26 +1315,7 @@ training early in the lesson.</p>
 <span id="cb3-10"><a href="#cb3-10" tabindex="-1" aria-label="code-block-3-10"></a>DATASET_PATH <span class="op">=</span> <span class="st">"data/Augmented"</span></span>
 <span id="cb3-11"><a href="#cb3-11" tabindex="-1" aria-label="code-block-3-11"></a>MODEL_NAME <span class="op">=</span> <span class="st">"models/skin-disease-model.keras"</span></span>
 <span id="cb3-12"><a href="#cb3-12" tabindex="-1" aria-label="code-block-3-12"></a></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a><span class="co"># ============================================================</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1" aria-label="code-block-3-14"></a><span class="co"># Load dataset</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1" aria-label="code-block-3-15"></a><span class="co"># ============================================================</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1" aria-label="code-block-3-16"></a></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1" aria-label="code-block-3-17"></a>dataset <span class="op">=</span> tf.keras.utils.image_dataset_from_directory(</span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1" aria-label="code-block-3-18"></a>    DATASET_PATH,</span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1" aria-label="code-block-3-19"></a>    image_size<span class="op">=</span>(IMAGE_SIZE, IMAGE_SIZE),</span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1" aria-label="code-block-3-20"></a>    batch_size<span class="op">=</span>BATCH_SIZE,</span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1" aria-label="code-block-3-21"></a>    shuffle<span class="op">=</span><span class="va">True</span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1" aria-label="code-block-3-22"></a>)</span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1" aria-label="code-block-3-23"></a></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1" aria-label="code-block-3-24"></a>class_names <span class="op">=</span> dataset.class_names</span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1" aria-label="code-block-3-25"></a></span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1" aria-label="code-block-3-26"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Classes:"</span>)</span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1" aria-label="code-block-3-27"></a><span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(class_names):</span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1" aria-label="code-block-3-28"></a>    <span class="bu">print</span>(i, name)</span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1" aria-label="code-block-3-29"></a></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1" aria-label="code-block-3-30"></a>NUM_CLASSES <span class="op">=</span> <span class="bu">len</span>(class_names)</span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1" aria-label="code-block-3-31"></a></span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1" aria-label="code-block-3-32"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Number of classes:"</span>, NUM_CLASSES)</span></code></pre>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1" aria-label="code-block-3-13"></a><span class="co"># =================</span></span></code></pre>
 </div>
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
@@ -1383,9 +1364,9 @@ Number of classes: 6</code></pre>
 <span id="cb5-23"><a href="#cb5-23" tabindex="-1" aria-label="code-block-5-23"></a>    <span class="co"># --------------------------------------------------------</span></span>
 <span id="cb5-24"><a href="#cb5-24" tabindex="-1" aria-label="code-block-5-24"></a></span>
 <span id="cb5-25"><a href="#cb5-25" tabindex="-1" aria-label="code-block-5-25"></a>    layers.Conv2D(</span>
-<span id="cb5-26"><a href="#cb5-26" tabindex="-1" aria-label="code-block-5-26"></a>        <span class="dv">16</span>,</span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1" aria-label="code-block-5-26"></a>        <span class="dv">32</span>,</span>
 <span id="cb5-27"><a href="#cb5-27" tabindex="-1" aria-label="code-block-5-27"></a>        kernel_size<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb5-28"><a href="#cb5-28" tabindex="-1" aria-label="code-block-5-28"></a>        strides<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1" aria-label="code-block-5-28"></a>        strides<span class="op">=</span><span class="dv">2</span>,</span>
 <span id="cb5-29"><a href="#cb5-29" tabindex="-1" aria-label="code-block-5-29"></a>        padding<span class="op">=</span><span class="st">"same"</span>,</span>
 <span id="cb5-30"><a href="#cb5-30" tabindex="-1" aria-label="code-block-5-30"></a>        activation<span class="op">=</span><span class="st">"relu"</span></span>
 <span id="cb5-31"><a href="#cb5-31" tabindex="-1" aria-label="code-block-5-31"></a>    ),</span>
@@ -1509,34 +1490,35 @@ Number of classes: 6</code></pre>
 </h3>
 <pre class="output" tabindex="0"><code>
 Model:
-Model: "sequential_3"
+
+Model: "sequential"
 
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
 ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ rescaling_3 (Rescaling)         │ (None, 512, 512, 3)    │             0 │
+│ rescaling (Rescaling)           │ (None, 512, 512, 3)    │             0 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_15 (Conv2D)              │ (None, 128, 128, 16)   │           448 │
+│ conv2d (Conv2D)                 │ (None, 256, 256, 32)   │           896 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_16 (Conv2D)              │ (None, 64, 64, 32)     │         4,640 │
+│ conv2d_1 (Conv2D)               │ (None, 128, 128, 32)   │         9,248 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_17 (Conv2D)              │ (None, 32, 32, 64)     │        18,496 │
+│ conv2d_2 (Conv2D)               │ (None, 64, 64, 64)     │        18,496 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ global_average_pooling2d_3      │ (None, 64)             │             0 │
+│ global_average_pooling2d        │ (None, 64)             │             0 │
 │ (GlobalAveragePooling2D)        │                        │               │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ reshape_6 (Reshape)             │ (None, 1, 1, 64)       │             0 │
+│ reshape (Reshape)               │ (None, 1, 1, 64)       │             0 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_18 (Conv2D)              │ (None, 1, 1, 128)      │         8,320 │
+│ conv2d_3 (Conv2D)               │ (None, 1, 1, 128)      │         8,320 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_19 (Conv2D)              │ (None, 1, 1, 6)        │           774 │
+│ conv2d_4 (Conv2D)               │ (None, 1, 1, 6)        │           774 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ reshape_7 (Reshape)             │ (None, 6)              │             0 │
+│ reshape_1 (Reshape)             │ (None, 6)              │             0 │
 └─────────────────────────────────┴────────────────────────┴───────────────┘
 
- Total params: 32,678 (127.65 KB)
+ Total params: 37,734 (147.40 KB)
 
- Trainable params: 32,678 (127.65 KB)
+ Trainable params: 37,734 (147.40 KB)
 
  Non-trainable params: 0 (0.00 B)
 
@@ -1544,105 +1526,105 @@ Model: "sequential_3"
 Starting training...
 
 Epoch 1/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 22ms/step - accuracy: 0.2871 - loss: 1.5872
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 55s 29ms/step - accuracy: 0.2974 - loss: 1.5820
 Epoch 2/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 21ms/step - accuracy: 0.3372 - loss: 1.5102
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 63s 23ms/step - accuracy: 0.3304 - loss: 1.5197
 Epoch 3/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.3688 - loss: 1.4709
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 40s 23ms/step - accuracy: 0.3557 - loss: 1.4923
 Epoch 4/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.4017 - loss: 1.4359
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.3878 - loss: 1.4595
 Epoch 5/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.4190 - loss: 1.4091
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 34s 23ms/step - accuracy: 0.4122 - loss: 1.4215
 Epoch 6/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.4369 - loss: 1.3794
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 23ms/step - accuracy: 0.4376 - loss: 1.3852
 Epoch 7/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.4662 - loss: 1.3411
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.4461 - loss: 1.3596
 Epoch 8/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.4792 - loss: 1.3008
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.4646 - loss: 1.3313
 Epoch 9/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.4959 - loss: 1.2627
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.4756 - loss: 1.3022
 Epoch 10/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.5177 - loss: 1.2251
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.4911 - loss: 1.2675
 Epoch 11/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.5343 - loss: 1.1818
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.5052 - loss: 1.2314
 Epoch 12/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.5582 - loss: 1.1386
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.5280 - loss: 1.1888
 Epoch 13/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.5725 - loss: 1.0956
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.5482 - loss: 1.1472
 Epoch 14/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.5889 - loss: 1.0568
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.5634 - loss: 1.1101
 Epoch 15/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.6135 - loss: 1.0127
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.5772 - loss: 1.0717
 Epoch 16/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.6283 - loss: 0.9793
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 25ms/step - accuracy: 0.6035 - loss: 1.0251
 Epoch 17/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.6420 - loss: 0.9374
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.6185 - loss: 0.9900
 Epoch 18/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 42s 21ms/step - accuracy: 0.6587 - loss: 0.8980
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 42s 24ms/step - accuracy: 0.6282 - loss: 0.9585
 Epoch 19/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 42s 22ms/step - accuracy: 0.6707 - loss: 0.8633
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.6454 - loss: 0.9225
 Epoch 20/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.6905 - loss: 0.8263
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.6535 - loss: 0.8971
 Epoch 21/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.6953 - loss: 0.8044
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 24ms/step - accuracy: 0.6677 - loss: 0.8710
 Epoch 22/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.7135 - loss: 0.7633
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.6838 - loss: 0.8289
 Epoch 23/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.7251 - loss: 0.7352
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 24ms/step - accuracy: 0.6890 - loss: 0.8166
 Epoch 24/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.7402 - loss: 0.6971
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.7027 - loss: 0.7836
 Epoch 25/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 22ms/step - accuracy: 0.7537 - loss: 0.6763
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7127 - loss: 0.7633
 Epoch 26/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.7644 - loss: 0.6474
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7226 - loss: 0.7381
 Epoch 27/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.7734 - loss: 0.6221
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7342 - loss: 0.7067
 Epoch 28/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.7813 - loss: 0.6027
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.7442 - loss: 0.6897
 Epoch 29/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.7891 - loss: 0.5798
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 24ms/step - accuracy: 0.7542 - loss: 0.6564
 Epoch 30/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8000 - loss: 0.5570
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7617 - loss: 0.6460
 Epoch 31/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8016 - loss: 0.5464
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7689 - loss: 0.6322
 Epoch 32/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8094 - loss: 0.5256
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7784 - loss: 0.5961
 Epoch 33/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.8218 - loss: 0.5047
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7858 - loss: 0.5825
 Epoch 34/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8211 - loss: 0.4957
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.7917 - loss: 0.5677
 Epoch 35/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8307 - loss: 0.4831
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 52s 32ms/step - accuracy: 0.8014 - loss: 0.5478
 Epoch 36/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8379 - loss: 0.4524
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7997 - loss: 0.5414
 Epoch 37/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8455 - loss: 0.4347
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 40s 24ms/step - accuracy: 0.8132 - loss: 0.5131
 Epoch 38/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 22ms/step - accuracy: 0.8462 - loss: 0.4249
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8196 - loss: 0.4965
 Epoch 39/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 40s 21ms/step - accuracy: 0.8497 - loss: 0.4216
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.8216 - loss: 0.4894
 Epoch 40/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.8567 - loss: 0.4066
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8312 - loss: 0.4619
 Epoch 41/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8576 - loss: 0.3941
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8336 - loss: 0.4593
 Epoch 42/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.8638 - loss: 0.3909
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 25ms/step - accuracy: 0.8416 - loss: 0.4447
 Epoch 43/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8696 - loss: 0.3675
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 24ms/step - accuracy: 0.8450 - loss: 0.4366
 Epoch 44/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.8719 - loss: 0.3634
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8478 - loss: 0.4217
 Epoch 45/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.8764 - loss: 0.3449
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.8470 - loss: 0.4276
 Epoch 46/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8740 - loss: 0.3614
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8564 - loss: 0.4031
 Epoch 47/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8827 - loss: 0.3320
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8535 - loss: 0.4062
 Epoch 48/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8846 - loss: 0.3329
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8641 - loss: 0.3837
 Epoch 49/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 22ms/step - accuracy: 0.8898 - loss: 0.3193
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8692 - loss: 0.3716
 Epoch 50/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8901 - loss: 0.3167
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8703 - loss: 0.3637
 
 ========================================
 Training complete
@@ -1671,7 +1653,7 @@ train and what is the accuracy?</h3>
 <div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <p>On a T4 GPU it takes about 30 minutes to train the model. The model
-has an accuracy of 89%.</p>
+has an accuracy of 87%.</p>
 </div>
 </div>
 </div>
@@ -1790,23 +1772,23 @@ computers and in web browsers</p>
 <div class="codewrapper">
 <h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="output" tabindex="0"><code>Saved artifact at '/tmp/tmpak7k0m4t'. The following endpoints are available:
+<pre class="output" tabindex="0"><code>Saved artifact at '/tmp/tmp63uq7zpz'. The following endpoints are available:
 
 * Endpoint 'serve'
-  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 512, 512, 3), dtype=tf.float32, name='input_layer_3')
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 512, 512, 3), dtype=tf.float32, name='input_layer')
 Output Type:
   TensorSpec(shape=(None, 6), dtype=tf.float32, name=None)
 Captures:
-  132939877506256: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877507792: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877506832: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877508368: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877512592: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132939877507024: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255248: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255632: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078255440: TensorSpec(shape=(), dtype=tf.resource, name=None)
-  132942078256016: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756201296: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756200912: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756200336: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756201872: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756202640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203792: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203600: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756203984: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756191888: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  134911756204368: TensorSpec(shape=(), dtype=tf.resource, name=None)
 Saved: models/skin-disease-model.tflite</code></pre>
 </div>
 </div>
@@ -2669,15 +2651,53 @@ Saved: models/skin-disease-model.tflite</code></pre>
 <span id="cb4-571"><a href="#cb4-571" tabindex="-1" aria-label="code-block-4-571"></a><span class="co">#    out_dims = [int(i) for i in out_dims]</span></span>
 <span id="cb4-572"><a href="#cb4-572" tabindex="-1" aria-label="code-block-4-572"></a><span class="co">#    tflite2tmdl(tflite_name, tmdl_name, mdl_type, out_deq, in_dims, out_dims)</span></span></code></pre>
 </div>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a>tflite_name <span class="op">=</span> <span class="st">"models/skin-disease-model.tflite"</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a>tmdl_name <span class="op">=</span> <span class="st">"models/skin.tmdl"</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a>mdl_type <span class="op">=</span> mdl_type_dict[<span class="st">"fp32"</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a>out_deq <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1" aria-label="code-block-5-5"></a>in_dims <span class="op">=</span> [<span class="bu">int</span>(i) <span class="cf">for</span> i <span class="kw">in</span> <span class="st">"512,512,3"</span>.split(<span class="st">","</span>)]</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1" aria-label="code-block-5-6"></a>out_dims <span class="op">=</span> [<span class="bu">int</span>(i) <span class="cf">for</span> i <span class="kw">in</span> <span class="st">"6"</span>.split(<span class="st">","</span>)]</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1" aria-label="code-block-5-7"></a>tflite2tmdl(tflite_name, tmdl_name, mdl_type, <span class="dv">1</span>, in_dims, out_dims, write_c_header<span class="op">=</span><span class="va">True</span>)</span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code>tflite_name = "models/skin-disease-model.tflite"
+tmdl_name = "models/skin.tmdl"
+mdl_type = mdl_type_dict["fp32"]
+out_deq = 1
+in_dims = [int(i) for i in "512,512,3".split(",")]
+out_dims = [int(i) for i in "6".split(",")]
+tflite2tmdl(tflite_name, tmdl_name, mdl_type, 1, in_dims, out_dims, write_c_header=True)</code></pre>
+</div>
 </div>
 </section><section><h2 class="section-heading" id="transfer-the-model-and-build-an-android-apk">Transfer the model and build an Android APK<a class="anchor" aria-label="anchor" href="#transfer-the-model-and-build-an-android-apk"></a>
 </h2>
 <hr class="half-width">
 <p>Make a copy of the template repository:</p>
 <p><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector</a></p>
-<p>Update the file SkinDiseaseDetector/skin.h with your trained model.
-Commit your changes and wait for the apk file to be built. Then test the
-application.</p>
+<p>Update the file SkinDiseaseDetector/skin.h with your trained
+model.</p>
+<p>Change the classes to match the current data set in:</p>
+<ul>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.scm#L53-L64" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.scm#L53-L64</a></li>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L52-L61" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L52-L61</a></li>
+</ul>
+<p>Change the image width and image height to 512 and 512 in:</p>
+<ul>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L48-L49" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L48-L49</a></li>
+</ul>
+<p>Change the loop/array size upper bound to 6 in:</p>
+<ul>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L63" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L63</a></li>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L229" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L229</a></li>
+<li><a href="https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L259" class="external-link uri">https://github.com/AgoeZero/lambdanative-skin-disease-detector/blob/main/SkinDiseaseDetector/main.c#L259</a></li>
+</ul>
+<p>Commit your changes and wait for the apk file to be built. Then test
+the application.</p>
 <div id="keypoints1" class="callout keypoints">
 <div class="callout-square">
 <i class="callout-icon" data-feather="key"></i>
@@ -2686,7 +2706,7 @@ application.</p>
 <div class="callout-inner">
 <div class="callout-content">
 <ul>
-<li>Training data has important implecations for what can be
+<li>Training data has important implications for what can be
 classified</li>
 <li>Mobile applications can help in diagnosis, but care is also needed
 in developing and using them appropriately</li>
