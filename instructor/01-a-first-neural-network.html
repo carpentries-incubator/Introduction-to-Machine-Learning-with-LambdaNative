@@ -324,7 +324,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>A First Neural Network</h1>
-        <p>Last updated on 2026-12-06 |
+        <p>Last updated on 2026-12-07 |
 
         <a href="https://github.com/carpentries-incubator/Introduction-to-Machine-Learning-with-LambdaNative/edit/main/episodes/01-a-first-neural-network.Rmd" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -399,6 +399,89 @@ and produces one output.</p>
 <div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>Examples of other functions are AND, NAND and OR.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Our first neural network is composed of 2 input layers, a hidden
+layer with one node followed by a hidden layer with 2 nodes followed by
+a single output layer. The <a href="https://github.com/codeplea/genann" class="external-link">GENANN library</a> uses
+Sigmoid layers by default</p>
+<p><span class="math inline">\(f(x) = \begin{cases} 1 &amp; \text{if $x
+&gt; 45$} \\ \frac{1}{1+\exp{-x}} &amp; \text{if $-45 \geq x \geq$
+45}  \\ 0 &amp; \text{if $x &lt; -45$}\)</span></p>
+<p>A plot of this function can be created in a Jupyter notebook by
+typing the following</p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a>x <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">7</span>,<span class="dv">7</span>,<span class="fl">0.1</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a>f <span class="op">=</span> <span class="fl">1.</span><span class="op">/</span>(<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>x))</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a>plt.plot(x,f)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>plt.ylabel(<span class="st">'The sigmoid function'</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>plt.show()</span></code></pre>
+</div>
+<figure><img src="../fig/sigmoid.png" alt="Image of the sigmoid function" class="figure mx-auto d-block"><div class="figcaption">Image of the sigmoid function</div>
+</figure><p>The function maps values between <span class="math inline">\((-\infty,\infty)\)</span> to <span class="math inline">\((0,1)\)</span>.</p>
+<p>We can visualize the neural network using the online tool <a href="https://alexlenail.me/NN-SVG/index.html" class="external-link">NN-svg</a>, recall that
+the network has 2 input nodes, followed by a hidden node followed by 2
+hidden nodes and 2 output nodes.</p>
+<figure><img src="../fig/xor-network.svg" alt="Image of the neural network" class="figure mx-auto d-block"><div class="figcaption">Image of the neural network</div>
+</figure><figure><img src="../fig/nn-visualizer.png" alt="Image of using the neural network visualizer" class="figure mx-auto d-block"><div class="figcaption">Image of using the neural network
+visualizer</div>
+</figure><p>The network itself has parameters associated to each inputs to each
+node called weights.</p>
+<figure><img src="../fig/xor-network-labelled.svg" alt="Image of the neural network with labels for nodes and weights" class="figure mx-auto d-block"><div class="figcaption">Image of the neural network with labels for
+nodes and weights</div>
+</figure><p>The input to <span class="math inline">\(N10\)</span> is the output
+of <span class="math inline">\(N00\)</span> multiplied by <span class="math inline">\(W00\)</span> added to the output of <span class="math inline">\(N01\)</span> multiplied bu <span class="math inline">\(W01\)</span>. The process of training the network
+is finding values for the weights such that the neural network
+approximates the XOR function.</p>
+<p>This is done iteratively, first a random set of initial weights are
+choosen. A set of input values are fed into the network and the
+resulting output calcualted. The difference between the resulting output
+and the expected output is then calculated. The values of the weights
+are then adjusted to reduce the difference between the expected output
+and the calculated output. This can be done in several different ways,
+for example: - One could randomly adjust a weight a small amount, and
+accept the change if it reduces the difference between the expected
+output and the calculated output - One could use calculus to determine
+what small changes in the weights would lead to a reduction in the
+difference between the expected output and the calculated output The
+process of adjusting the weights is done iteratively until one is
+satisfied that the difference between the expected output and the
+calculated output is small enought, at which point one has trained the
+neural network.</p>
+<div id="challenge-2-can-you-do-it" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="challenge-2-can-you-do-it" class="callout-inner">
+<h3 class="callout-title">Challenge 2: Can you do it?</h3>
+<div class="callout-content">
+<p>The XOR function takes in values that are 0 or 1. However, the neural
+network can take in values between <span class="math inline">\((-\infty,\infty)\)</span>. How can we interpret
+the output of the trained neural network for out of domain inputs?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div class="accordion-body">
+<p>This is a common problem in machine learning. For the XOR function,
+the domain of inputs is precisely known, so one could filter it. For
+problems in computer vision, the domain of inputs is not precisely
+known, and users often want to use neural networks as statistical models
+that can interpolate between different but similar inputs that are not
+all in the training data set. One should be careful when using neural
+networks when input data is very different from the training data.</p>
 </div>
 </div>
 </div>
@@ -479,7 +562,7 @@ any links that you are not going to use.
   "url": "https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/instructor/01-a-first-neural-network.html",
   "identifier": "https://carpentries-incubator.github.io/Introduction-to-Machine-Learning-with-LambdaNative/instructor/01-a-first-neural-network.html",
   "dateCreated": "2026-12-06",
-  "dateModified": "2026-12-06",
+  "dateModified": "2026-12-07",
   "datePublished": "2026-12-07"
 }
 
