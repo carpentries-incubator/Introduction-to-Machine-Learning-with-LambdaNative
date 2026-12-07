@@ -123,7 +123,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress incubator">
-    <div class="progress-bar incubator" role="progressbar" style="width: 29%" aria-valuenow="29" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">29%</div>
+    <div class="progress-bar incubator" role="progressbar" style="width: 23%" aria-valuenow="23" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">23%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -228,6 +228,8 @@
     <div id="flush-collapsecurrent" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushcurrent">
       <div class="accordion-body">
         <ul><li><a href="#introduction">Introduction</a></li>
+<li><a href="#what-is-a-neural-network">What is a neural network</a></li>
+<li><a href="#building-the-demonstration-xor-application">Building the demonstration XOR application</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
 
@@ -394,20 +396,21 @@ and produces one output.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>Examples of other functions are AND, NAND and OR.</p>
 </div>
 </div>
 </div>
 </div>
-<p>Our first neural network is composed of 2 input layers, a hidden
+</section><section><h2 class="section-heading" id="what-is-a-neural-network">What is a neural network<a class="anchor" aria-label="anchor" href="#what-is-a-neural-network"></a></h2>
+<hr class="half-width"><p>Our first neural network is composed of 2 input layers, a hidden
 layer with one node followed by a hidden layer with 2 nodes followed by
 a single output layer. The <a href="https://github.com/codeplea/genann" class="external-link">GENANN library</a> uses
 Sigmoid layers by default</p>
 <p><span class="math inline">\(f(x) = \begin{cases} 1 &amp; \text{if $x
 &gt; 45$} \\
-                      \frac{1}{1+\exp{-x}} &amp; \text{if $-45 \geq x
+                      \frac{1}{1+\exp(-x)} &amp; \text{if $-45 \geq x
 \geq$ 45}  \\
 		      0 &amp; \text{if $x &lt; -45$}
         \end{cases}\)</span></p>
@@ -424,19 +427,16 @@ typing the following</p>
 <span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a>plt.ylabel(<span class="st">'The sigmoid function'</span>)</span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1" aria-label="code-block-1-7"></a>plt.show()</span></code></pre>
 </div>
-<figure><img src="fig/sigmoid.png" alt="Image of the sigmoid function" class="figure mx-auto d-block"><div class="figcaption">Image of the sigmoid function</div>
-</figure><p>The function maps values between <span class="math inline">\((-\infty,\infty)\)</span> to <span class="math inline">\((0,1)\)</span>.</p>
+<figure><img src="fig/sigmoid.png" class="image-with-shadow figure mx-auto d-block" style="width:80.0%" alt="A function that starts just above 0 at -7, gradually increases until -4 where it increases steeply until 4 and then increases slowly tending to 1"></figure><p>The function maps values between <span class="math inline">\((-\infty,\infty)\)</span> to <span class="math inline">\((0,1)\)</span>.</p>
 <p>We can visualize the neural network using the online tool <a href="https://alexlenail.me/NN-SVG/index.html" class="external-link">NN-svg</a>, recall that
 the network has 2 input nodes, followed by a hidden node followed by 2
 hidden nodes and 2 output nodes.</p>
-<figure><img src="fig/xor-network.svg" alt="Image of the neural network" class="figure mx-auto d-block"><div class="figcaption">Image of the neural network</div>
-</figure><figure><img src="fig/nn-visualizer.png" alt="Image of using the neural network visualizer" class="figure mx-auto d-block"><div class="figcaption">Image of using the neural network
+<figure><img src="fig/xor-network.svg" class="image-with-shadow figure mx-auto d-block" style="width:80.0%" alt="An image of 2 filled circles representing input nodes followed on the left by a single filled circle representing a single node hidden layer, followed further on the left by 2 filled circles representing hidden layer followed by to filled circles for the output layer. There are straight lines connecting nodes between layers"><div class="figcaption">Image of the neural network</div>
+</figure><figure><img src="fig/nn-visualizer.png" class="image-with-shadow figure mx-auto d-block" style="width:80.0%" alt="Image of the visualizer available at"><div class="figcaption">Image of using the neural network
 visualizer</div>
 </figure><p>The network itself has parameters associated to each inputs to each
 node called weights.</p>
-<figure><img src="fig/xor-network-labelled.svg" alt="Image of the neural network with labels for nodes and weights" class="figure mx-auto d-block"><div class="figcaption">Image of the neural network with labels for
-nodes and weights</div>
-</figure><p>The input to <span class="math inline">\(N10\)</span> is the output
+<figure><img src="fig/xor-network-labelled.svg" class="image-with-shadow figure mx-auto d-block" style="width:80.0%" alt="A labelled graph of the neural network with filled dots representing nodes each node with a label and lines connecting nodes, each line with a label for the weignt"></figure><p>The input to <span class="math inline">\(N10\)</span> is the output
 of <span class="math inline">\(N00\)</span> multiplied by <span class="math inline">\(W00\)</span> added to the output of <span class="math inline">\(N01\)</span> multiplied bu <span class="math inline">\(W01\)</span>. The process of training the network
 is finding values for the weights such that the neural network
 approximates the XOR function.</p>
@@ -446,15 +446,486 @@ resulting output calcualted. The difference between the resulting output
 and the expected output is then calculated. The values of the weights
 are then adjusted to reduce the difference between the expected output
 and the calculated output. This can be done in several different ways,
-for example: - One could randomly adjust a weight a small amount, and
-accept the change if it reduces the difference between the expected
-output and the calculated output - One could use calculus to determine
-what small changes in the weights would lead to a reduction in the
-difference between the expected output and the calculated output The
-process of adjusting the weights is done iteratively until one is
+for example:</p>
+<ul><li>One could randomly adjust a weight a small amount, and accept the
+change if it reduces the difference between the expected output and the
+calculated output</li>
+<li>One could use calculus to determine what small changes in the
+weights would lead to a reduction in the difference between the expected
+output and the calculated output</li>
+</ul><p>The process of adjusting the weights is done iteratively until one is
 satisfied that the difference between the expected output and the
-calculated output is small enought, at which point one has trained the
+calculated output is small enough, at which point one has trained the
 neural network.</p>
+</section><section><h2 class="section-heading" id="building-the-demonstration-xor-application">Building the demonstration XOR application<a class="anchor" aria-label="anchor" href="#building-the-demonstration-xor-application"></a></h2>
+<hr class="half-width"><p>Within a Jupyter notebook, run the following commands:</p>
+<div class="section level3">
+<h3 id="install-linux-packages">Install linux packages<a class="anchor" aria-label="anchor" href="#install-linux-packages"></a></h3>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="ex">!apt-get</span> install libopengl-dev build-essential libgl1-mesa-dev libglu1-mesa-dev freeglut3-dev mesa-utils libglew-dev libglfw3-dev</span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code>Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+libopengl-dev is already the newest version (1.7.0-1build1).
+build-essential is already the newest version (12.10ubuntu1).
+The following additional packages will be installed:
+  libegl-dev libegl1-mesa-dev libgl-dev libgles-dev libgles1 libglew2.2
+  libglfw3 libglu1-mesa libglut-dev libglut3.12 libglvnd-core-dev libglvnd-dev
+  libglx-dev libvulkan-dev libwayland-bin libwayland-dev libwayland-server0
+  libxcb-xkb1 libxkbcommon-x11-0 libxrandr-dev libxt-dev mesa-utils-bin
+Suggested packages:
+  glew-utils libosmesa6 libglfw3-doc libwayland-doc libxt-doc
+The following NEW packages will be installed:
+  freeglut3-dev libegl-dev libegl1-mesa-dev libgl-dev libgl1-mesa-dev
+  libgles-dev libgles1 libglew-dev libglew2.2 libglfw3 libglfw3-dev
+  libglu1-mesa libglu1-mesa-dev libglut-dev libglut3.12 libglvnd-core-dev
+  libglvnd-dev libglx-dev libvulkan-dev libwayland-bin libwayland-dev
+  libwayland-server0 libxcb-xkb1 libxkbcommon-x11-0 libxrandr-dev libxt-dev
+  mesa-utils mesa-utils-bin
+0 upgraded, 28 newly installed, 0 to remove and 0 not upgraded.
+Need to get 4,515 kB of archives.
+After this operation, 41.5 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 libglut3.12 amd64 3.4.0-1build1 [98.0 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libglx-dev amd64 1.7.0-1build1 [14.2 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 libgl-dev amd64 1.7.0-1build1 [102 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 libglvnd-core-dev amd64 1.7.0-1build1 [13.6 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 libegl-dev amd64 1.7.0-1build1 [18.2 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble/main amd64 libgles1 amd64 1.7.0-1build1 [11.6 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble/main amd64 libgles-dev amd64 1.7.0-1build1 [50.5 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble/main amd64 libglvnd-dev amd64 1.7.0-1build1 [3,198 B]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgl1-mesa-dev amd64 25.2.8-0ubuntu0.24.04.5 [22.9 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble/main amd64 libglu1-mesa amd64 9.0.2-1.1build1 [152 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 libglu1-mesa-dev amd64 9.0.2-1.1build1 [237 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble/main amd64 libxt-dev amd64 1:1.2.1-1.2build1 [394 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble/universe amd64 libglut-dev amd64 3.4.0-1build1 [125 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble/universe amd64 freeglut3-dev amd64 3.4.0-1build1 [2,022 B]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libegl1-mesa-dev amd64 25.2.8-0ubuntu0.24.04.5 [26.9 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble/universe amd64 libglew2.2 amd64 2.2.0-4build1 [187 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble/universe amd64 libglew-dev amd64 2.2.0-4build1 [280 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble/universe amd64 libglfw3 amd64 3.3.10-1build1 [80.5 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble/universe amd64 libglfw3-dev amd64 3.3.10-1build1 [41.5 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble/main amd64 libvulkan-dev amd64 1.3.275.0-1build1 [1,239 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble/main amd64 libwayland-server0 amd64 1.22.0-2.1build1 [33.9 kB]
+Get:22 http://archive.ubuntu.com/ubuntu noble/main amd64 libxcb-xkb1 amd64 1.15-1ubuntu2 [32.3 kB]
+Get:23 http://archive.ubuntu.com/ubuntu noble/main amd64 libxkbcommon-x11-0 amd64 1.6.0-1build1 [14.5 kB]
+Get:24 http://archive.ubuntu.com/ubuntu noble/main amd64 libxrandr-dev amd64 2:1.5.2-2build1 [26.4 kB]
+Get:25 http://archive.ubuntu.com/ubuntu noble/universe amd64 mesa-utils-bin amd64 9.0.0-2 [164 kB]
+Get:26 http://archive.ubuntu.com/ubuntu noble/main amd64 libwayland-bin amd64 1.22.0-2.1build1 [20.6 kB]
+Get:27 http://archive.ubuntu.com/ubuntu noble/main amd64 libwayland-dev amd64 1.22.0-2.1build1 [71.3 kB]
+Get:28 http://archive.ubuntu.com/ubuntu noble/universe amd64 mesa-utils amd64 9.0.0-2 [1,051 kB]
+Fetched 4,515 kB in 2s (2,186 kB/s)
+Selecting previously unselected package libglut3.12:amd64.
+(Reading database ... 122917 files and directories currently installed.)
+Preparing to unpack .../00-libglut3.12_3.4.0-1build1_amd64.deb ...
+Unpacking libglut3.12:amd64 (3.4.0-1build1) ...
+Selecting previously unselected package libglx-dev:amd64.
+Preparing to unpack .../01-libglx-dev_1.7.0-1build1_amd64.deb ...
+Unpacking libglx-dev:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package libgl-dev:amd64.
+Preparing to unpack .../02-libgl-dev_1.7.0-1build1_amd64.deb ...
+Unpacking libgl-dev:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package libglvnd-core-dev:amd64.
+Preparing to unpack .../03-libglvnd-core-dev_1.7.0-1build1_amd64.deb ...
+Unpacking libglvnd-core-dev:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package libegl-dev:amd64.
+Preparing to unpack .../04-libegl-dev_1.7.0-1build1_amd64.deb ...
+Unpacking libegl-dev:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package libgles1:amd64.
+Preparing to unpack .../05-libgles1_1.7.0-1build1_amd64.deb ...
+Unpacking libgles1:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package libgles-dev:amd64.
+Preparing to unpack .../06-libgles-dev_1.7.0-1build1_amd64.deb ...
+Unpacking libgles-dev:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package libglvnd-dev:amd64.
+Preparing to unpack .../07-libglvnd-dev_1.7.0-1build1_amd64.deb ...
+Unpacking libglvnd-dev:amd64 (1.7.0-1build1) ...
+Selecting previously unselected package libgl1-mesa-dev:amd64.
+Preparing to unpack .../08-libgl1-mesa-dev_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+Unpacking libgl1-mesa-dev:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Selecting previously unselected package libglu1-mesa:amd64.
+Preparing to unpack .../09-libglu1-mesa_9.0.2-1.1build1_amd64.deb ...
+Unpacking libglu1-mesa:amd64 (9.0.2-1.1build1) ...
+Selecting previously unselected package libglu1-mesa-dev:amd64.
+Preparing to unpack .../10-libglu1-mesa-dev_9.0.2-1.1build1_amd64.deb ...
+Unpacking libglu1-mesa-dev:amd64 (9.0.2-1.1build1) ...
+Selecting previously unselected package libxt-dev:amd64.
+Preparing to unpack .../11-libxt-dev_1%3a1.2.1-1.2build1_amd64.deb ...
+Unpacking libxt-dev:amd64 (1:1.2.1-1.2build1) ...
+Selecting previously unselected package libglut-dev:amd64.
+Preparing to unpack .../12-libglut-dev_3.4.0-1build1_amd64.deb ...
+Unpacking libglut-dev:amd64 (3.4.0-1build1) ...
+Selecting previously unselected package freeglut3-dev:amd64.
+Preparing to unpack .../13-freeglut3-dev_3.4.0-1build1_amd64.deb ...
+Unpacking freeglut3-dev:amd64 (3.4.0-1build1) ...
+Selecting previously unselected package libegl1-mesa-dev:amd64.
+Preparing to unpack .../14-libegl1-mesa-dev_25.2.8-0ubuntu0.24.04.5_amd64.deb ...
+Unpacking libegl1-mesa-dev:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Selecting previously unselected package libglew2.2:amd64.
+Preparing to unpack .../15-libglew2.2_2.2.0-4build1_amd64.deb ...
+Unpacking libglew2.2:amd64 (2.2.0-4build1) ...
+Selecting previously unselected package libglew-dev:amd64.
+Preparing to unpack .../16-libglew-dev_2.2.0-4build1_amd64.deb ...
+Unpacking libglew-dev:amd64 (2.2.0-4build1) ...
+Selecting previously unselected package libglfw3:amd64.
+Preparing to unpack .../17-libglfw3_3.3.10-1build1_amd64.deb ...
+Unpacking libglfw3:amd64 (3.3.10-1build1) ...
+Selecting previously unselected package libglfw3-dev:amd64.
+Preparing to unpack .../18-libglfw3-dev_3.3.10-1build1_amd64.deb ...
+Unpacking libglfw3-dev:amd64 (3.3.10-1build1) ...
+Selecting previously unselected package libvulkan-dev:amd64.
+Preparing to unpack .../19-libvulkan-dev_1.3.275.0-1build1_amd64.deb ...
+Unpacking libvulkan-dev:amd64 (1.3.275.0-1build1) ...
+Selecting previously unselected package libwayland-server0:amd64.
+Preparing to unpack .../20-libwayland-server0_1.22.0-2.1build1_amd64.deb ...
+Unpacking libwayland-server0:amd64 (1.22.0-2.1build1) ...
+Selecting previously unselected package libxcb-xkb1:amd64.
+Preparing to unpack .../21-libxcb-xkb1_1.15-1ubuntu2_amd64.deb ...
+Unpacking libxcb-xkb1:amd64 (1.15-1ubuntu2) ...
+Selecting previously unselected package libxkbcommon-x11-0:amd64.
+Preparing to unpack .../22-libxkbcommon-x11-0_1.6.0-1build1_amd64.deb ...
+Unpacking libxkbcommon-x11-0:amd64 (1.6.0-1build1) ...
+Selecting previously unselected package libxrandr-dev:amd64.
+Preparing to unpack .../23-libxrandr-dev_2%3a1.5.2-2build1_amd64.deb ...
+Unpacking libxrandr-dev:amd64 (2:1.5.2-2build1) ...
+Selecting previously unselected package mesa-utils-bin:amd64.
+Preparing to unpack .../24-mesa-utils-bin_9.0.0-2_amd64.deb ...
+Unpacking mesa-utils-bin:amd64 (9.0.0-2) ...
+Selecting previously unselected package libwayland-bin.
+Preparing to unpack .../25-libwayland-bin_1.22.0-2.1build1_amd64.deb ...
+Unpacking libwayland-bin (1.22.0-2.1build1) ...
+Selecting previously unselected package libwayland-dev:amd64.
+Preparing to unpack .../26-libwayland-dev_1.22.0-2.1build1_amd64.deb ...
+Unpacking libwayland-dev:amd64 (1.22.0-2.1build1) ...
+Selecting previously unselected package mesa-utils.
+Preparing to unpack .../27-mesa-utils_9.0.0-2_amd64.deb ...
+Unpacking mesa-utils (9.0.0-2) ...
+Setting up libglfw3:amd64 (3.3.10-1build1) ...
+Setting up libwayland-server0:amd64 (1.22.0-2.1build1) ...
+Setting up libvulkan-dev:amd64 (1.3.275.0-1build1) ...
+Setting up libglvnd-core-dev:amd64 (1.7.0-1build1) ...
+Setting up libxcb-xkb1:amd64 (1.15-1ubuntu2) ...
+Setting up libwayland-bin (1.22.0-2.1build1) ...
+Setting up libxrandr-dev:amd64 (2:1.5.2-2build1) ...
+Setting up libxt-dev:amd64 (1:1.2.1-1.2build1) ...
+Setting up libglut3.12:amd64 (3.4.0-1build1) ...
+Setting up libgles1:amd64 (1.7.0-1build1) ...
+Setting up libxkbcommon-x11-0:amd64 (1.6.0-1build1) ...
+Setting up libglew2.2:amd64 (2.2.0-4build1) ...
+Setting up libglx-dev:amd64 (1.7.0-1build1) ...
+Setting up libglu1-mesa:amd64 (9.0.2-1.1build1) ...
+Setting up libgl-dev:amd64 (1.7.0-1build1) ...
+Setting up libegl-dev:amd64 (1.7.0-1build1) ...
+Setting up libwayland-dev:amd64 (1.22.0-2.1build1) ...
+Setting up mesa-utils-bin:amd64 (9.0.0-2) ...
+Setting up libglu1-mesa-dev:amd64 (9.0.2-1.1build1) ...
+Setting up libgles-dev:amd64 (1.7.0-1build1) ...
+Setting up libglvnd-dev:amd64 (1.7.0-1build1) ...
+Setting up libglew-dev:amd64 (2.2.0-4build1) ...
+Setting up mesa-utils (9.0.0-2) ...
+Setting up libgl1-mesa-dev:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Setting up libglut-dev:amd64 (3.4.0-1build1) ...
+Setting up libegl1-mesa-dev:amd64 (25.2.8-0ubuntu0.24.04.5) ...
+Setting up libglfw3-dev:amd64 (3.3.10-1build1) ...
+Setting up freeglut3-dev:amd64 (3.4.0-1build1) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...</code></pre>
+</div>
+</div>
+<div class="section level3">
+<h3 id="get-lambdanative-library">Get LambdaNative library<a class="anchor" aria-label="anchor" href="#get-lambdanative-library"></a></h3>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="ex">!git</span> clone https://github.com/part-cw/lambdanative</span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code>Cloning into 'lambdanative'...
+remote: Enumerating objects: 11512, done.
+remote: Counting objects: 100% (587/587), done.
+remote: Compressing objects: 100% (251/251), done.
+remote: Total 11512 (delta 421), reused 339 (delta 336), pack-reused 10925 (from 4)
+Receiving objects: 100% (11512/11512), 27.79 MiB | 22.28 MiB/s, done.
+Resolving deltas: 100% (6799/6799), done.</code></pre>
+</div>
+</div>
+<div class="section level3">
+<h3 id="setup-configuration-and-build-xor-application">Setup configuration and build XOR application<a class="anchor" aria-label="anchor" href="#setup-configuration-and-build-xor-application"></a></h3>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">%cd</span> lambdanative</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="ex">!ls</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a><span class="ex">!cp</span> SETUP.template SETUP</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1" aria-label="code-block-6-4"></a><span class="ex">!cp</span> PROFILE.template PROFILE</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1" aria-label="code-block-6-5"></a><span class="ex">!./configure</span> DemoGenannXOR</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1" aria-label="code-block-6-6"></a><span class="ex">!make</span></span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code>apps	      languages      Makefile  PROFILE.template  targets
+config.guess  libraries      make.sh   README.md	 templates
+configure     LICENSE	     modules   scripts		 tools
+docs	      LNCONFIG.h.in  plugins   SETUP		 VERSION
+fonts	      loaders	     PROFILE   SETUP.template
+==&gt; configured to build DemoGenannXOR for linux in normal mode
+ == using source in /content/lambdanative/apps/DemoGenannXOR
+=== using profile your profile name here [/content/lambdanative/PROFILE]..
+=== configured to build DemoGenannXOR version 1.0 for linux on linux in normal mode
+
+==&gt; checking for required tools..
+==&gt; checking for required libraries..
+==&gt; checking for lambdanative tools..
+ =&gt; building lambdanative tool pngtool..
+lambdanative: ff0b80f
+==&gt; creating libraries needed for pngtool..
+ =&gt; libz..
+ =&gt; downloading https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz..
+ == hash 6bb95b58fb638ec49d921557bf66183baa4c6522
+ =&gt; extracting /root/.cache/lambdanative/packages/zlib-1.4.tar.gz..
+ =&gt; configuring source in /root/.lambdanative/tmp_install/zlib-1.4 ...
+ =&gt; compiling source..
+ =&gt; cleaning up..
+ =&gt; libpng..
+ =&gt; downloading http://prdownloads.sourceforge.net/libpng/libpng-1.6.59.tar.gz..
+ == hash debbdb4fafd99a3dffdd9b3895cd097ca0fe3ed4
+ =&gt; extracting /root/.cache/lambdanative/packages/libpng-1.6.59.tar.gz..
+ =&gt; configuring source in /root/.lambdanative/tmp_install/libpng-1.6.59 ...
+ =&gt; compiling source..
+ =&gt; compiling source..
+ =&gt; cleaning up..
+ =&gt; libjpeg..
+ =&gt; downloading https://jpegclub.org/reference/wp-content/uploads/2026/01/jpegsrc.v10.tar.gz..
+ == hash 73eab5302331c845d3d4b02b83fc1d22c4b276c9
+ =&gt; extracting /root/.cache/lambdanative/packages/jpegsrc.v10.tar.gz..
+ =&gt; patching source...
+ =&gt; configuring source in /root/.lambdanative/tmp_install/jpeg-10 ...
+ =&gt; compiling source..
+ =&gt; compiling source..
+ =&gt; compiling source..
+ =&gt; compiling source..
+ =&gt; cleaning up..
+ =&gt; libfreetype..
+ =&gt; downloading https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.gz..
+ == hash 9186627467a616d9a9e3e574748ac0c45fa77398e6364edef3041a8ba8d92f64
+ =&gt; extracting /root/.cache/lambdanative/packages/freetype-2.15.0.tar.gz..
+ =&gt; patching source...
+ =&gt; configuring source in /root/.lambdanative/tmp_install/freetype-2.15.0 ...
+ =&gt; compiling source..
+ =&gt; compiling source..
+ =&gt; cleaning up..
+ =&gt; libgd..
+ =&gt; downloading https://github.com/libgd/libgd/releases/download/gd-2.3.3/libgd-2.3.3.tar.gz..
+ == hash a275344fb56161df6a06679bf0bf29c30930d8eb
+ =&gt; extracting /root/.cache/lambdanative/packages/libgd-2.3.3.tar.gz..
+ =&gt; patching source...
+ =&gt; applying patches from ../flip_macro.patch
+ =&gt; configuring source in /root/.lambdanative/tmp_install/libgd-2.3.3 ...
+ =&gt; compiling source..
+ =&gt; cleaning up..
+ =&gt; libgambit..
+ =&gt; downloading https://github.com/gambit/gambit/archive/v4.9.8/gambit-v4.9.8.tar.gz..
+ == hash a42e699c0872c68a36214e8cc22f504f03ce6daa
+ =&gt; extracting /root/.cache/lambdanative/packages/gambit-v4.9.8.tar.gz..
+ =&gt; patching source...
+ =&gt; configuring source in /root/.lambdanative/tmp_install/gambit-4.9.8 ...
+ =&gt; compiling source..
+ =&gt; compiling source..
+ =&gt; cleaning up..
+ =&gt; liblambdanative..
+ =&gt; cleaning up..
+ =&gt; exploding library libgambit..
+ =&gt; exploding library liblambdanative..
+ =&gt; exploding library libz..
+ =&gt; exploding library libpng..
+ =&gt; exploding library libfreetype..
+ =&gt; exploding library libjpeg..
+ =&gt; exploding library libgd..
+ =&gt; compiling scheme payload..
+    /content/lambdanative/modules/config/config.scm ..
+    /content/lambdanative/modules/ln_core/ln_core.scm ..
+    /content/lambdanative/modules/gd/gd.scm ..
+    /content/lambdanative/apps/pngtool/main.scm ..
+ =&gt; done compiling scheme payload
+ =&gt; generating hook..
+ =&gt; assembling payload..
+ == /root/.cache/lambdanative/linux/lib/libpayload.a
+==&gt; creating linux loader needed for pngtool..
+ =&gt; processing sounds needed for pngtool..
+ =&gt; compiling application..
+ =&gt; cleaning up..
+=== /root/.cache/lambdanative/linux/pngtool
+==&gt; installing pngtool as a lambdanative tool
+ =&gt; building lambdanative tool packtool..
+lambdanative: ff0b80f
+==&gt; creating libraries needed for packtool..
+ =&gt; liblambdanative..
+ =&gt; cleaning up..
+ =&gt; exploding library liblambdanative..
+ =&gt; compiling scheme payload..
+    /content/lambdanative/apps/packtool/main.scm ..
+ =&gt; done compiling scheme payload
+ =&gt; generating hook..
+ =&gt; assembling payload..
+ == /root/.cache/lambdanative/linux/lib/libpayload.a
+==&gt; creating linux loader needed for packtool..
+ =&gt; processing sounds needed for packtool..
+ =&gt; compiling application..
+ =&gt; cleaning up..
+=== /root/.cache/lambdanative/linux/packtool
+==&gt; installing packtool as a lambdanative tool
+ =&gt; building lambdanative tool ttftool..
+lambdanative: ff0b80f
+==&gt; creating libraries needed for ttftool..
+ =&gt; liblambdanative..
+ =&gt; cleaning up..
+ =&gt; exploding library liblambdanative..
+ =&gt; compiling scheme payload..
+    /content/lambdanative/modules/ttf/ttf.scm ..
+    /content/lambdanative/apps/ttftool/main.scm ..
+ =&gt; done compiling scheme payload
+ =&gt; generating hook..
+ =&gt; assembling payload..
+ == /root/.cache/lambdanative/linux/lib/libpayload.a
+==&gt; creating linux loader needed for ttftool..
+ =&gt; processing sounds needed for ttftool..
+ =&gt; compiling application..
+ =&gt; cleaning up..
+=== /root/.cache/lambdanative/linux/ttftool
+==&gt; installing ttftool as a lambdanative tool
+ =&gt; building lambdanative tool lngtool..
+lambdanative: ff0b80f
+==&gt; creating libraries needed for lngtool..
+ =&gt; liblambdanative..
+ =&gt; cleaning up..
+ =&gt; exploding library liblambdanative..
+ =&gt; compiling scheme payload..
+    /content/lambdanative/apps/lngtool/main.scm ..
+ =&gt; done compiling scheme payload
+ =&gt; generating hook..
+ =&gt; assembling payload..
+ == /root/.cache/lambdanative/linux/lib/libpayload.a
+==&gt; creating linux loader needed for lngtool..
+ =&gt; processing sounds needed for lngtool..
+ =&gt; compiling application..
+ =&gt; cleaning up..
+=== /root/.cache/lambdanative/linux/lngtool
+==&gt; installing lngtool as a lambdanative tool
+ =&gt; building lambdanative tool webassettool..
+lambdanative: ff0b80f
+==&gt; creating libraries needed for webassettool..
+ =&gt; liblambdanative..
+ =&gt; cleaning up..
+ =&gt; exploding library liblambdanative..
+ =&gt; compiling scheme payload..
+    /content/lambdanative/modules/pregexp/pregexp.scm ..
+    /content/lambdanative/modules/url/url.scm ..
+    /content/lambdanative/modules/cgi/cgi.scm ..
+    /content/lambdanative/modules/base64/base64.scm ..
+    /content/lambdanative/modules/website/website.scm ..
+    /content/lambdanative/apps/webassettool/main.scm ..
+ =&gt; done compiling scheme payload
+ =&gt; generating hook..
+ =&gt; assembling payload..
+ == /root/.cache/lambdanative/linux/lib/libpayload.a
+==&gt; creating linux loader needed for webassettool..
+ =&gt; processing sounds needed for webassettool..
+ =&gt; compiling application..
+ =&gt; cleaning up..
+=== /root/.cache/lambdanative/linux/webassettool
+==&gt; installing webassettool as a lambdanative tool
+==&gt; cleaning up build files..
+=== using profile your profile name here [/content/lambdanative/PROFILE]..
+=== configured to build DemoGenannXOR version 1.0 for linux on linux in normal mode
+lambdanative: ff0b80f
+==&gt; creating libraries needed for DemoGenannXOR..
+ =&gt; liblambdanative..
+ =&gt; cleaning up..
+ =&gt; libgenann..
+ =&gt; downloading https://github.com/codeplea/genann/archive/refs/tags/v1.1.1.tar.gz..
+ == hash 56a87b3f4b791ed3673df7d169847ce24f80943a
+ =&gt; extracting /root/.cache/lambdanative/packages/v1.1.1.tar.gz..
+ =&gt; exploding library libgambit..
+ =&gt; exploding library liblambdanative..
+ =&gt; exploding library libgenann..
+==&gt; updating embedded files for DemoGenannXOR..
+==&gt; updating web assets for DemoGenannXOR..
+ =&gt; compiling scheme payload..
+    /content/lambdanative/modules/config/config.scm ..
+    /content/lambdanative/modules/ln_core/ln_core.scm ..
+    /content/lambdanative/modules/genann/genann.scm ..
+    /content/lambdanative/apps/DemoGenannXOR/main.scm ..
+ =&gt; done compiling scheme payload
+ =&gt; generating hook..
+ =&gt; assembling payload..
+ == /root/.cache/lambdanative/linux/lib/libpayload.a
+==&gt; creating linux loader needed for DemoGenannXOR..
+ =&gt; processing sounds needed for DemoGenannXOR..
+ =&gt; compiling application..
+ =&gt; cleaning up..
+=== /root/.cache/lambdanative/linux/DemoGenannXOR
+==&gt; making package..
+ =&gt; making generic zip archive /root/.cache/lambdanative/packages/DemoGenannXOR-1.0-linux.zip..
+=== /root/.cache/lambdanative/packages/DemoGenannXOR-1.0-linux.zip</code></pre>
+</div>
+</div>
+<div class="section level3">
+<h3 id="run-the-application">Run the application<a class="anchor" aria-label="anchor" href="#run-the-application"></a></h3>
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="ex">!ls</span> /root/.cache/lambdanative/linux/DemoGenannXOR/</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="ex">!/root/.cache/lambdanative/linux/DemoGenannXOR/DemoGenannXOR</span></span></code></pre>
+</div>
+<div class="codewrapper">
+<h3 class="code-label">OUTPUT<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="output" tabindex="0"><code>DemoGenannXOR  DemoGenannXOR.desktop
+Genann XOR Test
+--XOR Test--
+0.
+1.
+1.
+0.
+100% PASS!
+--OR Test--
+0.
+1.
+1.
+1.
+100% PASS!
+--AND Test--
+0.
+0.
+0.
+1.
+100% PASS!
+
+
+
+BEFORE TRAINING
+0   0  =&gt;  0.
+0   1  =&gt;  0.
+1   0  =&gt;  0.
+1   1  =&gt;  0.
+
+Training using backward propagation for 10000 iterations!...
+
+
+AFTER TRAINING
+0   0  =&gt;  0.
+0   1  =&gt;  1.
+1   0  =&gt;  1.
+1   1  =&gt;  0.</code></pre>
+</div>
 <div id="challenge-2-can-you-do-it" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -474,7 +945,7 @@ the output of the trained neural network for out of domain inputs?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>This is a common problem in machine learning. For the XOR function,
 the domain of inputs is precisely known, so one could filter it. For
@@ -503,6 +974,7 @@ networks when input data is very different from the training data.</p>
 Place links that you need to refer to multiple times across pages here. Delete
 any links that you are not going to use.
  -->
+</div>
 </section></div> <!-- / div.lesson-content -->
     </main><!-- / main#main-content.main-content --><nav class="bottom-pagination mx-md-4" aria-label="Previous and Next Chapter Bottom"><div class="d-block d-sm-block d-md-none">
         <a class="chapter-link" href="00-introduction.html"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
