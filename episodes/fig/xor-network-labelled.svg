@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="649.51752"
+   height="112.33852"
+   version="1.1"
+   id="svg9"
+   sodipodi:docname="xor-network-labelled.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview9"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.5"
+     inkscape:cx="369"
+     inkscape:cy="56"
+     inkscape:window-width="1596"
+     inkscape:window-height="841"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg9" />
+  <g
+     id="g9"
+     transform="translate(-550.84442,-318.35758)">
+    <path
+       class="link"
+       marker-end=""
+       d="m 584.66667,344 180,20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path1" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 584.66667,384 180,-20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path2" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 764.66667,364 180,-20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path3" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 764.66667,364 180,20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path4" />
+    <path
+       class="link"
+       marker-end=""
+       d="m 944.66667,344 180.00003,20"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path5" />
+    <path
+       class="link"
+       marker-end=""
+       d="M 944.66667,384 1124.6667,364"
+       style="fill:none;stroke:#505050;stroke-width:0.5;stroke-opacity:1"
+       id="path6" />
+    <circle
+       r="10"
+       class="node"
+       id="0_0"
+       cx="584.66669"
+       cy="344"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="0_1"
+       cx="584.66669"
+       cy="384"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="1_0"
+       cx="764.66669"
+       cy="364"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="2_0"
+       cx="944.66669"
+       cy="344"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="2_1"
+       cx="944.66669"
+       cy="384"
+       style="fill:#ffffff;stroke:#333333" />
+    <circle
+       r="10"
+       class="node"
+       id="3_0"
+       cx="1124.6666"
+       cy="364"
+       style="fill:#ffffff;stroke:#333333" />
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="549.66669"
+       y="424"
+       style="font-size:12px"
+       id="text6">Input Layer ∈ ℝ²</text>
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="729.66669"
+       y="424"
+       style="font-size:12px"
+       id="text7">Hidden Layer ∈ ℝ¹</text>
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="909.66669"
+       y="424"
+       style="font-size:12px"
+       id="text8">Hidden Layer ∈ ℝ²</text>
+    <text
+       class="text"
+       dy="0.34999999em"
+       x="1089.6666"
+       y="424"
+       style="font-size:12px"
+       id="text9">Output Layer ∈ ℝ¹</text>
+  </g>
+  <text
+     xml:space="preserve"
+     id="text16-9"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16-7);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-176.10331,-274.6649)"><tspan
+       x="556.49219"
+       y="328.81836"
+       id="tspan2">N21</tspan></text>
+  <defs
+     id="defs9">
+    <rect
+       x="556.49304"
+       y="314.66251"
+       width="57.982758"
+       height="21.213203"
+       id="rect16" />
+    <rect
+       x="915.70331"
+       y="251.73001"
+       width="122.32947"
+       height="102.53048"
+       id="rect15" />
+    <rect
+       x="1038.7399"
+       y="316.07672"
+       width="57.982758"
+       height="41.719299"
+       id="rect14" />
+    <rect
+       x="690.83307"
+       y="337.2428"
+       width="43.593323"
+       height="18.163885"
+       id="rect10" />
+    <marker
+       id="arrow"
+       viewBox="0 -5 10 10"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto"
+       refX="40">
+      <path
+         d="M 0,-5 10,0 0,5"
+         style="fill:#505050;stroke:#505050"
+         id="path9" />
+    </marker>
+    <rect
+       x="556.49304"
+       y="314.66251"
+       width="57.982758"
+       height="21.213203"
+       id="rect16-3" />
+    <rect
+       x="556.49304"
+       y="314.66251"
+       width="57.982758"
+       height="21.213203"
+       id="rect16-5" />
+    <rect
+       x="556.49304"
+       y="314.66251"
+       width="57.982758"
+       height="21.213203"
+       id="rect16-2" />
+    <rect
+       x="556.49304"
+       y="314.66251"
+       width="57.982758"
+       height="21.213203"
+       id="rect16-7" />
+    <rect
+       x="556.49304"
+       y="314.66251"
+       width="57.982758"
+       height="21.213203"
+       id="rect16-6" />
+  </defs>
+  <text
+     xml:space="preserve"
+     id="text10"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect10);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-550.84442,-318.35758)"><tspan
+       x="690.83398"
+       y="351.39844"
+       id="tspan3">W00</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     x="141.41319"
+     y="68.076263"
+     id="text11"><tspan
+       sodipodi:role="line"
+       id="tspan11"
+       x="141.41319"
+       y="68.076263">W01</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     x="308.29031"
+     y="26.003445"
+     id="text12"><tspan
+       sodipodi:role="line"
+       id="tspan12"
+       x="308.29031"
+       y="26.003445">W10</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     x="311.11874"
+     y="75.500885"
+     id="text13"><tspan
+       sodipodi:role="line"
+       id="tspan13"
+       x="311.11874"
+       y="75.500885">W11</tspan></text>
+  <text
+     xml:space="preserve"
+     id="text14"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect14);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-560.03682,-299.9728)"><tspan
+       x="1038.7402"
+       y="330.23242"
+       id="tspan4">W20</tspan></text>
+  <text
+     xml:space="preserve"
+     id="text15"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect15);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-435.58599,-194.61389)"><tspan
+       x="915.70312"
+       y="265.88672"
+       id="tspan5">W21</tspan></text>
+  <text
+     xml:space="preserve"
+     id="text16"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-537.40932,-316.94336)"><tspan
+       x="556.49219"
+       y="328.81836"
+       id="tspan6">N00</tspan></text>
+  <text
+     xml:space="preserve"
+     id="text16-7"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16-3);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-535.56272,-276.07911)"><tspan
+       x="556.49219"
+       y="328.81836"
+       id="tspan7">N01</tspan></text>
+  <text
+     xml:space="preserve"
+     id="text16-5"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16-5);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-358.07891,-300.82785)"><tspan
+       x="556.49219"
+       y="328.81836"
+       id="tspan8">N10</tspan></text>
+  <text
+     xml:space="preserve"
+     id="text16-1"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16-2);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(-176.10331,-315.67709)"><tspan
+       x="556.49219"
+       y="328.81836"
+       id="tspan9">N20</tspan></text>
+  <text
+     xml:space="preserve"
+     id="text16-6"
+     style="font-weight:normal;font-size:16px;font-family:sans-serif;-inkscape-font-specification:sans-serif;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16-6);display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:3.77953;stroke-linecap:round;stroke-linejoin:round;font-style:normal;font-stretch:normal;font-variant:normal"
+     transform="translate(2.0876086,-296.58521)"><tspan
+       x="556.49219"
+       y="328.81836"
+       id="tspan10">N30</tspan></text>
+</svg>
