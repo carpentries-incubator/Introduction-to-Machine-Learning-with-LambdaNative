@@ -1,6 +1,6 @@
 ---
-title: "Edge Machine Learning"
-teaching: 2 # teaching time in minutes
+title: "Introduction to Edge Machine Learning"
+teaching: 5 # teaching time in minutes
 exercises: 10 # exercise time in minutes
 ---
 
@@ -29,6 +29,15 @@ code for that builds on two C libraries
 and [TinyMaix](https://github.com/sipeed/TinyMaix).  No knowledge of
 C is required as the applications are use these libraries through
 Scheme.
+
+## Demo
+
+To demonstrate a typical workflo, we will detect a digit using a
+mobile phone.  The application is available in the LambdaNative
+repository [DemoDigitDetect](https://github.com/part-cw/lambdanative/tree/master/apps/DemoDigitDetect)
+
+![Image of the number 2](fig/2.png)
+
 
 ::::::::::::::::::::::::::::::::::::: challenge 
 
