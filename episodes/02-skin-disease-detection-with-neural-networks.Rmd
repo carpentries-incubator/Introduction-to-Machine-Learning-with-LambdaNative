@@ -107,26 +107,7 @@ LEARNING_RATE = 0.001
 DATASET_PATH = "data/Augmented"
 MODEL_NAME = "models/skin-disease-model.keras"
 
-# ============================================================
-# Load dataset
-# ============================================================
-
-dataset = tf.keras.utils.image_dataset_from_directory(
-    DATASET_PATH,
-    image_size=(IMAGE_SIZE, IMAGE_SIZE),
-    batch_size=BATCH_SIZE,
-    shuffle=True
-)
-
-class_names = dataset.class_names
-
-print("\nClasses:")
-for i, name in enumerate(class_names):
-    print(i, name)
-
-NUM_CLASSES = len(class_names)
-
-print("\nNumber of classes:", NUM_CLASSES)
+# =================
 ```
 
 ```output
@@ -171,9 +152,9 @@ model = keras.Sequential([
     # --------------------------------------------------------
 
     layers.Conv2D(
-        16,
+        32,
         kernel_size=3,
-        strides=4,
+        strides=2,
         padding="same",
         activation="relu"
     ),
@@ -294,36 +275,37 @@ print("Model saved:", MODEL_NAME)
 ```
 
 ```output
- 
+
 Model:
-Model: "sequential_3"
+
+Model: "sequential"
 
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
 ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ rescaling_3 (Rescaling)         │ (None, 512, 512, 3)    │             0 │
+│ rescaling (Rescaling)           │ (None, 512, 512, 3)    │             0 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_15 (Conv2D)              │ (None, 128, 128, 16)   │           448 │
+│ conv2d (Conv2D)                 │ (None, 256, 256, 32)   │           896 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_16 (Conv2D)              │ (None, 64, 64, 32)     │         4,640 │
+│ conv2d_1 (Conv2D)               │ (None, 128, 128, 32)   │         9,248 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_17 (Conv2D)              │ (None, 32, 32, 64)     │        18,496 │
+│ conv2d_2 (Conv2D)               │ (None, 64, 64, 64)     │        18,496 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ global_average_pooling2d_3      │ (None, 64)             │             0 │
+│ global_average_pooling2d        │ (None, 64)             │             0 │
 │ (GlobalAveragePooling2D)        │                        │               │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ reshape_6 (Reshape)             │ (None, 1, 1, 64)       │             0 │
+│ reshape (Reshape)               │ (None, 1, 1, 64)       │             0 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_18 (Conv2D)              │ (None, 1, 1, 128)      │         8,320 │
+│ conv2d_3 (Conv2D)               │ (None, 1, 1, 128)      │         8,320 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ conv2d_19 (Conv2D)              │ (None, 1, 1, 6)        │           774 │
+│ conv2d_4 (Conv2D)               │ (None, 1, 1, 6)        │           774 │
 ├─────────────────────────────────┼────────────────────────┼───────────────┤
-│ reshape_7 (Reshape)             │ (None, 6)              │             0 │
+│ reshape_1 (Reshape)             │ (None, 6)              │             0 │
 └─────────────────────────────────┴────────────────────────┴───────────────┘
 
- Total params: 32,678 (127.65 KB)
+ Total params: 37,734 (147.40 KB)
 
- Trainable params: 32,678 (127.65 KB)
+ Trainable params: 37,734 (147.40 KB)
 
  Non-trainable params: 0 (0.00 B)
 
@@ -331,105 +313,105 @@ Model: "sequential_3"
 Starting training...
 
 Epoch 1/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 22ms/step - accuracy: 0.2871 - loss: 1.5872
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 55s 29ms/step - accuracy: 0.2974 - loss: 1.5820
 Epoch 2/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 21ms/step - accuracy: 0.3372 - loss: 1.5102
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 63s 23ms/step - accuracy: 0.3304 - loss: 1.5197
 Epoch 3/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.3688 - loss: 1.4709
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 40s 23ms/step - accuracy: 0.3557 - loss: 1.4923
 Epoch 4/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.4017 - loss: 1.4359
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.3878 - loss: 1.4595
 Epoch 5/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.4190 - loss: 1.4091
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 34s 23ms/step - accuracy: 0.4122 - loss: 1.4215
 Epoch 6/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.4369 - loss: 1.3794
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 23ms/step - accuracy: 0.4376 - loss: 1.3852
 Epoch 7/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.4662 - loss: 1.3411
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.4461 - loss: 1.3596
 Epoch 8/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.4792 - loss: 1.3008
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.4646 - loss: 1.3313
 Epoch 9/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.4959 - loss: 1.2627
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.4756 - loss: 1.3022
 Epoch 10/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.5177 - loss: 1.2251
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.4911 - loss: 1.2675
 Epoch 11/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.5343 - loss: 1.1818
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.5052 - loss: 1.2314
 Epoch 12/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.5582 - loss: 1.1386
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.5280 - loss: 1.1888
 Epoch 13/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.5725 - loss: 1.0956
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.5482 - loss: 1.1472
 Epoch 14/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.5889 - loss: 1.0568
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.5634 - loss: 1.1101
 Epoch 15/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.6135 - loss: 1.0127
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.5772 - loss: 1.0717
 Epoch 16/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.6283 - loss: 0.9793
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 25ms/step - accuracy: 0.6035 - loss: 1.0251
 Epoch 17/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.6420 - loss: 0.9374
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.6185 - loss: 0.9900
 Epoch 18/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 42s 21ms/step - accuracy: 0.6587 - loss: 0.8980
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 42s 24ms/step - accuracy: 0.6282 - loss: 0.9585
 Epoch 19/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 42s 22ms/step - accuracy: 0.6707 - loss: 0.8633
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.6454 - loss: 0.9225
 Epoch 20/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.6905 - loss: 0.8263
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.6535 - loss: 0.8971
 Epoch 21/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.6953 - loss: 0.8044
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 24ms/step - accuracy: 0.6677 - loss: 0.8710
 Epoch 22/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.7135 - loss: 0.7633
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.6838 - loss: 0.8289
 Epoch 23/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.7251 - loss: 0.7352
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 24ms/step - accuracy: 0.6890 - loss: 0.8166
 Epoch 24/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.7402 - loss: 0.6971
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.7027 - loss: 0.7836
 Epoch 25/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 22ms/step - accuracy: 0.7537 - loss: 0.6763
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7127 - loss: 0.7633
 Epoch 26/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.7644 - loss: 0.6474
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7226 - loss: 0.7381
 Epoch 27/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.7734 - loss: 0.6221
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7342 - loss: 0.7067
 Epoch 28/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.7813 - loss: 0.6027
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.7442 - loss: 0.6897
 Epoch 29/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.7891 - loss: 0.5798
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 24ms/step - accuracy: 0.7542 - loss: 0.6564
 Epoch 30/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8000 - loss: 0.5570
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7617 - loss: 0.6460
 Epoch 31/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8016 - loss: 0.5464
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7689 - loss: 0.6322
 Epoch 32/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8094 - loss: 0.5256
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.7784 - loss: 0.5961
 Epoch 33/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.8218 - loss: 0.5047
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7858 - loss: 0.5825
 Epoch 34/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8211 - loss: 0.4957
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.7917 - loss: 0.5677
 Epoch 35/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8307 - loss: 0.4831
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 52s 32ms/step - accuracy: 0.8014 - loss: 0.5478
 Epoch 36/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8379 - loss: 0.4524
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.7997 - loss: 0.5414
 Epoch 37/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8455 - loss: 0.4347
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 40s 24ms/step - accuracy: 0.8132 - loss: 0.5131
 Epoch 38/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 22ms/step - accuracy: 0.8462 - loss: 0.4249
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8196 - loss: 0.4965
 Epoch 39/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 40s 21ms/step - accuracy: 0.8497 - loss: 0.4216
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 23ms/step - accuracy: 0.8216 - loss: 0.4894
 Epoch 40/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.8567 - loss: 0.4066
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8312 - loss: 0.4619
 Epoch 41/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8576 - loss: 0.3941
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8336 - loss: 0.4593
 Epoch 42/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.8638 - loss: 0.3909
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 25ms/step - accuracy: 0.8416 - loss: 0.4447
 Epoch 43/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 31s 21ms/step - accuracy: 0.8696 - loss: 0.3675
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 35s 24ms/step - accuracy: 0.8450 - loss: 0.4366
 Epoch 44/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 21ms/step - accuracy: 0.8719 - loss: 0.3634
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8478 - loss: 0.4217
 Epoch 45/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 33s 22ms/step - accuracy: 0.8764 - loss: 0.3449
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 24ms/step - accuracy: 0.8470 - loss: 0.4276
 Epoch 46/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8740 - loss: 0.3614
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8564 - loss: 0.4031
 Epoch 47/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 41s 22ms/step - accuracy: 0.8827 - loss: 0.3320
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8535 - loss: 0.4062
 Epoch 48/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8846 - loss: 0.3329
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8641 - loss: 0.3837
 Epoch 49/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 22ms/step - accuracy: 0.8898 - loss: 0.3193
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 36s 24ms/step - accuracy: 0.8692 - loss: 0.3716
 Epoch 50/50
-1497/1497 ━━━━━━━━━━━━━━━━━━━━ 32s 21ms/step - accuracy: 0.8901 - loss: 0.3167
+1497/1497 ━━━━━━━━━━━━━━━━━━━━ 37s 25ms/step - accuracy: 0.8703 - loss: 0.3637
 
 ========================================
 Training complete
@@ -448,7 +430,7 @@ Model saved: models/skin-disease-model.keras
 ## Output
  
 On a T4 GPU it takes about 30 minutes to train the model.  The model has an accuracy
-of 89%.
+of 87%.
 
 :::::::::::::::::::::::::::::::::
 
